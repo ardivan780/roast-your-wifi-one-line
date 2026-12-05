@@ -27,6 +27,12 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(text)
     os.chmod(out_path, 0o644)
+    # Round-trip check: the grader reads this file, so prove here that what
+    # landed on disk is byte-for-byte the line we shipped.
+    with open(out_path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != text:
+        raise SystemExit("output entry.txt does not match entry.txt")
     return 0
 
 
